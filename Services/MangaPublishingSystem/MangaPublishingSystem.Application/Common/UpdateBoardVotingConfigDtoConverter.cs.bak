@@ -1,0 +1,137 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using MangaPublishingSystem.Application.DTOs.Admin;
+
+namespace MangaPublishingSystem.Application.Common
+{
+    public class UpdateBoardVotingConfigDtoConverter : JsonConverter<UpdateBoardVotingConfigDto>
+    {
+        public override UpdateBoardVotingConfigDto Read(
+            ref Utf8JsonReader reader,
+            Type typeToConvert,
+            JsonSerializerOptions options)
+        {
+            using var document = JsonDocument.ParseValue(ref reader);
+            var root = document.RootElement;
+
+            return new UpdateBoardVotingConfigDto
+            {
+                AutoResolveDuration = ResolveDurationFromJson(root),
+                ApprovalThresholdPercent = ReadInt(root, "approvalThresholdPercent"),
+                RejectionThresholdPercent = ReadInt(root, "rejectionThresholdPercent"),
+                TiePolicy = ReadString(root, "tiePolicy") ?? "Escalate",
+                ClearVotesOnResubmit = ReadBool(root, "clearVotesOnResubmit"),
+                RequireOddBoardSize = ReadBool(root, "requireOddBoardSize"),
+                ChairUserId = ReadNullableInt(root, "chairUserId")
+            };
+        }
+
+        public override void Write(
+            Utf8JsonWriter writer,
+            UpdateBoardVotingConfigDto value,
+            JsonSerializerOptions options)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("autoResolveDuration", value.AutoResolveDuration);
+            writer.WriteNumber("approvalThresholdPercent", value.ApprovalThresholdPercent);
+            writer.WriteNumber("rejectionThresholdPercent", value.RejectionThresholdPercent);
+            writer.WriteString("tiePolicy", value.TiePolicy);
+            writer.WriteBoolean("clearVotesOnResubmit", value.ClearVotesOnResubmit);
+            writer.WriteBoolean("requireOddBoardSize", value.RequireOddBoardSize);
+            if (value.ChairUserId.HasValue)
+            {
+                writer.WriteNumber("chairUserId", value.ChairUserId.Value);
+            }
+            else
+            {
+                writer.WriteNull("chairUserId");
+            }
+
+            writer.WriteEndObject();
+        }
+
+        private static string? ResolveDurationFromJson(JsonElement root)
+        {
+            if (TryReadDurationString(root, "autoResolveDuration", out var duration))
+            {
+                return duration;
+            }
+
+            if (TryReadDurationString(root, "autoResolveHours", out duration))
+            {
+                return duration;
+            }
+
+            if (TryReadDurationString(root, "autoResolveMinutes", out duration))
+            {
+                return duration;
+            }
+
+            return null;
+        }
+
+        private static bool TryReadDurationString(JsonElement root, string propertyName, out string? duration)
+        {
+            duration = null;
+            if (!root.TryGetProperty(propertyName, out var property))
+            {
+                return false;
+            }
+
+            switch (property.ValueKind)
+            {
+                case JsonValueKind.String:
+                    duration = property.GetString();
+                    return !string.IsNullOrWhiteSpace(duration);
+
+                case JsonValueKind.Number when property.TryGetInt32(out var numericValue) && numericValue > 0:
+                    duration = propertyName.Equals("autoResolveHours", StringComparison.OrdinalIgnoreCase)
+                        ? BoardVotingAutoResolve.FormatDisplay(numericValue * 60)
+                        : BoardVotingAutoResolve.FormatDisplay(numericValue);
+                    return true;
+
+                default:
+                    return false;
+            }
+        }
+
+        private static int ReadInt(JsonElement root, string propertyName)
+        {
+            return root.TryGetProperty(propertyName, out var property) && property.TryGetInt32(out var value)
+                ? value
+                : 0;
+        }
+
+        private static int? ReadNullableInt(JsonElement root, string propertyName)
+        {
+            if (!root.TryGetProperty(propertyName, out var property) || property.ValueKind == JsonValueKind.Null)
+            {
+                return null;
+            }
+
+            return property.TryGetInt32(out var value) ? value : null;
+        }
+
+        private static bool ReadBool(JsonElement root, string propertyName)
+        {
+            if (!root.TryGetProperty(propertyName, out var property))
+            {
+                return false;
+            }
+
+            return property.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => false
+            };
+        }
+
+        private static string? ReadString(JsonElement root, string propertyName)
+        {
+            return root.TryGetProperty(propertyName, out var property) && property.ValueKind == JsonValueKind.String
+                ? property.GetString()
+                : null;
+        }
+    }
+}

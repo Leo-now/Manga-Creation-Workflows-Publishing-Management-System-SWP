@@ -1,0 +1,13 @@
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\bin\Debug\net8.0\BuildingBlocks.deps.json
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\bin\Debug\net8.0\BuildingBlocks.dll
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\bin\Debug\net8.0\BuildingBlocks.pdb
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.csproj.AssemblyReference.cache
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.GeneratedMSBuildEditorConfig.editorconfig
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.AssemblyInfoInputs.cache
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.AssemblyInfo.cs
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.csproj.CoreCompileInputs.cache
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.sourcelink.json
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.dll
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\refint\BuildingBlocks.dll
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\BuildingBlocks.pdb
+D:\code_du_an_swp\BE-SWP391\BuildingBlocks\obj\Debug\net8.0\ref\BuildingBlocks.dll

@@ -1,0 +1,12 @@
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\bin\Debug\net8.0\MangaPublishingSystem.Domain.deps.json
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\bin\Debug\net8.0\MangaPublishingSystem.Domain.dll
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\bin\Debug\net8.0\MangaPublishingSystem.Domain.pdb
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.AssemblyInfoInputs.cache
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.AssemblyInfo.cs
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.csproj.CoreCompileInputs.cache
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.sourcelink.json
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.dll
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\refint\MangaPublishingSystem.Domain.dll
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\MangaPublishingSystem.Domain.pdb
+D:\code_du_an_swp\BE-SWP391\Services\MangaPublishingSystem\MangaPublishingSystem.Domain\obj\Debug\net8.0\ref\MangaPublishingSystem.Domain.dll

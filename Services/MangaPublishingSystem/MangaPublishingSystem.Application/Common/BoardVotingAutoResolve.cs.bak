@@ -1,0 +1,71 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using MangaPublishingSystem.Domain.Entities;
+
+namespace MangaPublishingSystem.Application.Common
+{
+    public static class BoardVotingAutoResolve
+    {
+        public const int MaxMinutes = 48 * 60;
+
+        private static readonly Regex DurationPattern = new(@"^(\d{1,2}):(\d{2})$", RegexOptions.Compiled);
+
+        public static int GetEffectiveMinutes(BoardVotingConfig config)
+        {
+            if (config.AutoResolveMinutes > 0)
+            {
+                return config.AutoResolveMinutes;
+            }
+
+            return config.AutoResolveHours > 0 ? config.AutoResolveHours * 60 : MaxMinutes;
+        }
+
+        /// <summary>Hiển thị dạng HH:mm (vd. 48:00, 00:05, 01:05, 12:02).</summary>
+        public static string FormatDisplay(int totalMinutes)
+        {
+            var hours = totalMinutes / 60;
+            var minutes = totalMinutes % 60;
+            return $"{hours:D2}:{minutes:D2}";
+        }
+
+        /// <summary>Parse HH:mm → tổng phút. Vd. 12:02 → 722, 00:05 → 5.</summary>
+        public static int ParseDuration(string? duration)
+        {
+            if (string.IsNullOrWhiteSpace(duration))
+            {
+                return 0;
+            }
+
+            var match = DurationPattern.Match(duration.Trim());
+            if (!match.Success)
+            {
+                throw new ArgumentException(
+                    "Thời hạn tự chốt phải nhập dạng HH:mm (vd. 00:05, 01:05, 12:02).");
+            }
+
+            if (!int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var hours) ||
+                !int.TryParse(match.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var minutes))
+            {
+                throw new ArgumentException(
+                    "Thời hạn tự chốt phải nhập dạng HH:mm (vd. 00:05, 01:05, 12:02).");
+            }
+
+            if (minutes is < 0 or > 59)
+            {
+                throw new ArgumentException("Phút phải từ 00 đến 59.");
+            }
+
+            if (hours is < 0 or > 48)
+            {
+                throw new ArgumentException("Giờ phải từ 00 đến 48.");
+            }
+
+            if (hours == 48 && minutes > 0)
+            {
+                throw new ArgumentException("Thời hạn tối đa là 48:00.");
+            }
+
+            return hours * 60 + minutes;
+        }
+    }
+}
